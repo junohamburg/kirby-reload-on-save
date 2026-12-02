@@ -1,22 +1,30 @@
 panel.plugin('junohamburg/reload-on-save', {
-  created(Vue) {
-    if (!'BroadcastChannel' in window) return;
+  created(app) {
+    if (!('BroadcastChannel' in window)) return;
 
-    const bc = new BroadcastChannel(this.panel.urls.site);
+    const bc = new BroadcastChannel(app.$panel.urls.site);
 
-    // Kirby 4
-    if (Vue.$store) {
-      Vue.$store.subscribeAction({
-        after: (action, state) => {
-          if (action.type === 'content/save') {
-            bc.postMessage('content/saved');
-          }
-        }
-      });
-    }
-    // Kirby 5
-    else {
-      window.panel.events.on('model.update', () => {
+    const events = [
+      'model.update',
+      'page.create',
+      'page.changeTitle',
+      'page.changeSlug',
+      'page.changeStatus',
+      'page.sort',
+      'page.changeTemplate',
+      'page.duplicate',
+      'page.move',
+      'page.delete',
+      'file.changeName',
+      'file.sort',
+      'file.changeTemplate',
+      'file.delete',
+      'site.changeTitle',
+      'language.delete'
+    ];
+
+    for (const event of events) {
+      app.$panel.events.on(event, () => {
         bc.postMessage('content/saved');
       });
     }

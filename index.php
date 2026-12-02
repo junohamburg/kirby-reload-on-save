@@ -1,6 +1,12 @@
 <?php
 
+use Composer\Semver\Semver;
 use Kirby\Cms\App as Kirby;
+
+// Validate Kirby version
+if (Semver::satisfies(Kirby::version() ?? '0.0.0', '~6.0') === false) {
+  throw new Exception('The reload on save plugin requires Kirby 6');
+}
 
 Kirby::plugin('junohamburg/reload-on-save', [
   'options' => [
