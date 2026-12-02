@@ -5,7 +5,7 @@ function init() {
   const bc = new BroadcastChannel(script.dataset.url);
 
   bc.onmessage = e => {
-    if (e.data === 'content/saved') window.location.reload();
+    if (e.data === 'reload') window.location.reload();
   };
 }
 

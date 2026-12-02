@@ -32,7 +32,7 @@ panel.plugin('junohamburg/reload-on-save', {
 
     for (const event of events) {
       app.$panel.events.on(event, () => {
-        bc.postMessage('content/saved');
+        bc.postMessage('reload');
       });
     }
   }
