@@ -20,7 +20,14 @@ panel.plugin('junohamburg/reload-on-save', {
       'file.changeTemplate',
       'file.delete',
       'site.changeTitle',
-      'language.delete'
+      'language.create',
+      'language.update',
+      'language.delete',
+      'user.create',
+      'user.changeName',
+      'user.changeEmail',
+      'user.changeRole',
+      'user.delete'
     ];
 
     for (const event of events) {
